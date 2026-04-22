@@ -26,6 +26,14 @@ app.post('/api/echo', async (c) => {
   return c.json({ youSent: body })
 })
 
+app.get('/api/status', (c) => {
+  return c.json({
+    status: 'ok',
+    uptime: 'always',
+    runtime: 'Cloudflare Workers',
+  })
+})
+
 app.notFound((c) => c.json({ error: 'Not found' }, 404))
 
 export default app
