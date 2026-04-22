@@ -1,0 +1,17 @@
+{
+  "name": "test-cloudflare-workers",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "hono": "^4.12.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260420.1",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.84.0"
+  }
+}

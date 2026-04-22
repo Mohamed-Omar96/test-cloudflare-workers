@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Cloudflare Workers</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Cloudflare Workers + Hono</span>
+      <h1>Static + API, same project</h1>
+      <p class="lede">This HTML is a static asset. The JSON below came from a Hono route running on the Workers runtime.</p>
+    </header>
+
+    <section class="card">
+      <h2>Live call to <code>/api/hello</code></h2>
+      <pre id="out">loading&hellip;</pre>
+      <button id="refresh" type="button">Refresh</button>
+    </section>
+
+    <section class="card">
+      <h2>How this works</h2>
+      <ol>
+        <li>Request hits Cloudflare's edge.</li>
+        <li>Workers checks <code>/public</code> for a matching asset. Found &rarr; served directly.</li>
+        <li>No asset match &rarr; Hono runs (see <code>src/index.ts</code>).</li>
+        <li><code>/api/*</code> routes return JSON; everything else falls through to Hono's 404.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Try these endpoints:</p>
+      <ul>
+        <li><code>GET /api/hello</code></li>
+        <li><code>GET /api/time</code></li>
+        <li><code>POST /api/echo</code> &mdash; <code>curl -X POST -d '{"hi":1}' -H "content-type: application/json" http://localhost:8787/api/echo</code></li>
+      </ul>
+    </footer>
+  </main>
+
+  <script>
+    const out = document.getElementById('out');
+    const btn = document.getElementById('refresh');
+
+    async function load() {
+      out.textContent = 'loading...';
+      try {
+        const r = await fetch('/api/hello');
+        const json = await r.json();
+        out.textContent = JSON.stringify(json, null, 2);
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message;
+      }
+    }
+
+    btn.addEventListener('click', load);
+    load();
+  </script>
+</body>
+</html>
